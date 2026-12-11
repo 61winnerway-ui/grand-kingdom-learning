@@ -1,0 +1,72 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12334b"><title>มหาอาณาจักรแห่งการเรียนรู้</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(#367c9b,#12334b 65%);color:#17364b}.app{max-width:1000px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;gap:8px;color:white;flex-wrap:wrap;font-weight:800}.pill{background:#ffffff25;padding:7px 12px;border-radius:20px}.screen{display:none}.screen.on{display:block}.hero{text-align:center;color:white;padding:12px}.hero h1{color:#fff0b9;font-size:clamp(25px,5vw,42px);margin:10px 0}.map{background:linear-gradient(#91d9ee 0 48%,#76c995 49%);border:3px solid #fff8;border-radius:25px;padding:22px 12px;min-height:440px}.islands{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:800px;margin:auto}.island{min-height:140px;border-radius:48% 48% 30% 30%;border:3px solid #fff2c4;background:linear-gradient(#fff8d9,#c5a46a);box-shadow:0 8px 0 #80623e;padding:14px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#23445a;font-weight:800;text-align:center}.island .em{font-size:35px}.island small{font-size:11px}.eco{background:linear-gradient(#f4ffe5,#8bd49b)}.health{background:linear-gradient(#fff0ed,#f2a99b)}.science{background:linear-gradient(#e9f8ff,#92cce8)}.culture{background:linear-gradient(#f7edff,#c8a9e8)}.money{background:linear-gradient(#fff8d9,#e6c16b)}.island:nth-child(2){transform:translateY(25px)}.island:nth-child(4){grid-column:1;transform:translateX(48%)}.island:nth-child(5){grid-column:3;transform:translateX(-48%)}.locked{filter:grayscale(.6);opacity:.82}.locked:after{content:"🔒";font-size:16px}.chars{text-align:center;color:white;margin:20px 0 5px}.char{padding:10px 17px;margin:4px;border-radius:14px;border:3px solid transparent;font-weight:800;background:#fff;color:#234}.char.sel{border-color:#ffca55;background:#fff3c5}.btn{background:linear-gradient(#ffe99e,#ffbd48);border:2px solid #fff1bd;border-radius:13px;padding:12px 20px;font-weight:900;color:#563c14;box-shadow:0 4px #a9752e}.secondary{background:#e9f3f6;border:1px solid #c7dce3;border-radius:12px;padding:9px 14px;font-weight:800;color:#234}.panel{background:#fff;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 12px 30px #071b2d55}.panel h2{margin:0 0 8px}.notice{background:#fff8df;padding:12px;border-radius:12px;margin:12px auto;max-width:750px;font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.base{background:#edfff2;border:2px solid #b8dfc5;border-radius:15px;padding:14px;text-align:left;min-height:120px;color:#24513c;font-weight:800}.base span{font-size:28px;display:block}.base small{font-weight:500}.base.done{background:#fff3cc;border-color:#e8ca70}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bar{height:11px;background:#e5edf0;border-radius:20px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#62bf88;width:0}.q{font-size:21px;font-weight:850;line-height:1.5;margin:18px 0}.answers{display:grid;gap:10px}.answer{text-align:left;background:#f5fafc;border:2px solid #d3e1e7;border-radius:12px;padding:13px;color:#23465c;font-weight:700}.answer.good{background:#dff7e7;border-color:#56b87b}.answer.bad{background:#ffe7e2;border-color:#e58b7b}.feedback{font-weight:800;min-height:28px;margin:12px 0}.award{background:#fff0bd;border-radius:12px;padding:8px 12px;display:inline-block;font-weight:900}footer{text-align:center;color:#d8e8f0;font-size:12px;margin:20px}@media(max-width:620px){.islands{grid-template-columns:repeat(2,1fr);gap:12px}.island:nth-child(n){transform:none;grid-column:auto;min-height:120px}.grid{grid-template-columns:repeat(2,1fr)}.map{padding:15px 8px}}@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}}
+</style></head><body><main class="app">
+<div class="top"><span>🌟 THE GRAND KINGDOM OF LEARNING</span><span><span class="pill" id="topStars">⭐ 0</span> <span class="pill" id="topBases">🏅 0/6</span></span></div>
+<section id="home" class="screen on"><div class="hero"><h1>มหาอาณาจักรแห่งการเรียนรู้</h1><p>ออกผจญภัย ค้นพบความรู้ และสร้างโลกที่ดีกว่าไปด้วยกัน!</p></div>
+<div class="map"><div class="islands">
+<button class="island eco" onclick="enterEco()"><span class="em">🌳</span>ECO CITY<small>เมืองรักษ์โลก · เริ่มต้นได้</small></button>
+<button class="island health locked" id="health" onclick="locked('HEALTH LAND')"><span class="em">💚</span>HEALTH LAND<small>สุขภาพและชีวิตสมดุล</small></button>
+<button class="island science locked" onclick="locked('INNOVATION & SCIENCE KINGDOM')"><span class="em">🔬</span>INNOVATION & SCIENCE<small>วิทยาศาสตร์และนวัตกรรม</small></button>
+<button class="island culture locked" onclick="locked('LANGUAGE & CULTURE KINGDOM')"><span class="em">📚</span>LANGUAGE & CULTURE<small>ภาษาและวัฒนธรรม</small></button>
+<button class="island money locked" onclick="locked('SMART SOCIETY & MONEY KINGDOM')"><span class="em">🏙️</span>SMART SOCIETY & MONEY<small>สังคมอัจฉริยะและการเงิน</small></button></div>
+<div class="chars"><b>เลือกนักผจญภัย:</b><br><button id="boy" class="char sel" onclick="choose('boy')">👦🏻 เด็กชาย</button><button id="girl" class="char" onclick="choose('girl')">👧🏻 เด็กหญิง</button><div id="chosen">ตัวละคร: เด็กชาย</div></div></div>
+<div class="notice">🧭 ภารกิจแรกเริ่มที่ ECO CITY เมื่อผ่าน 6 ฐานและสะสมดาวอย่างน้อย 20 ดวง จะได้รับตรา “นักพิทักษ์โลก” และปลดล็อก HEALTH LAND</div><center><button class="btn" onclick="enterEco()">เข้าสู่ ECO CITY 🚀</button></center></section>
+<section id="ecoScreen" class="screen"><div class="panel"><div class="row"><div><h2>🌳 ECO CITY — เมืองรักษ์โลก</h2><span>ภารกิจพิทักษ์โลกทั้ง 6 ฐาน</span></div><button class="secondary" onclick="home()">← แผนที่</button></div><p>ตอบคำถาม 5 ข้อในแต่ละฐาน ต้องตอบถูกอย่างน้อย 3 ข้อเพื่อผ่านฐาน</p><div class="row"><b>ความก้าวหน้า</b><b id="count">0/6 ฐาน</b></div><div class="bar"><i id="progress"></i></div><div class="row"><span>⭐ ดาวสะสม <b id="stars">0</b>/30</span><span id="award" class="award" hidden>🏅 นักพิทักษ์โลก</span></div><div class="grid" id="bases"></div></div></section>
+<section id="quizScreen" class="screen"><div class="panel"><div class="row"><div><span id="baseName"></span><h2 id="baseTitle"></h2></div><button class="secondary" onclick="enterEco()">ออกจากภารกิจ</button></div><div class="row"><b id="qnum">ข้อ 1/5</b><b id="qstars">⭐ 0</b></div><div class="bar"><i id="qbar"></i></div><div class="q" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><div class="row"><span>เลือกคำตอบที่ถูกต้องที่สุด</span><button class="btn" id="next" hidden onclick="next()">ข้อต่อไป →</button></div></div></section>
+<section id="resultScreen" class="screen"><div class="panel" style="text-align:center"><div style="font-size:55px" id="resultIcon">🏆</div><h2 id="resultTitle"></h2><p id="resultText"></p><span class="award" id="resultStars"></span><p id="advice"></p><button class="btn" onclick="enterEco()">กลับสู่ฐานภารกิจ</button></div></section>
+<footer>เรียนรู้ · ลงมือทำ · เติบโตไปด้วยกัน</footer></main>
+<script>
+const B=[
+["พลเมืองดิจิทัล","🛡️","ใช้อินเทอร์เน็ตอย่างปลอดภัย",[
+["คนแปลกหน้าขอข้อมูลส่วนตัว ควรทำอย่างไร?",["ส่งให้ทันที","ไม่บอกและปรึกษาผู้ใหญ่","ส่งรหัสผ่าน"],1],
+["รหัสผ่านแบบใดปลอดภัยกว่า?",["123456","ชื่อเล่น","รหัสเดายากและไม่บอกผู้อื่น"],2],
+["พบข่าวน่าตกใจ ควรทำอย่างไร?",["แชร์ทันที","ตรวจสอบก่อนแชร์","เชื่อทุกข้อความ"],1],
+["มีคนกลั่นแกล้งเพื่อนออนไลน์ ควรทำอย่างไร?",["ร่วมล้อเลียน","เก็บหลักฐานและบอกผู้ใหญ่","ส่งต่อ"],1],
+["ใช้รูปของผู้อื่นควรทำอย่างไร?",["ขออนุญาตก่อน","อ้างเป็นของตน","เปิดเผยข้อมูล"],0]]],
+["พลังงานสีเขียว","☀️","พลังงานสะอาดและการประหยัด",[
+["พลังงานใดหมุนเวียน?",["ถ่านหิน","แสงอาทิตย์","น้ำมัน"],1],
+["ออกจากห้องที่ไม่มีคนควรทำอย่างไร?",["เปิดไฟไว้","ปิดไฟและเครื่องใช้ไฟฟ้า","เปิดแอร์"],1],
+["โซลาร์เซลล์ใช้พลังงานใด?",["แสงอาทิตย์","เสียง","น้ำมัน"],0],
+["เดินหรือปั่นจักรยานใกล้ ๆ ช่วยลดอะไร?",["มลพิษจากรถ","พื้นที่สีเขียว","แสงแดด"],0],
+["ข้อใดประหยัดพลังงาน?",["เปิดตู้เย็นค้าง","ตั้งแอร์เย็นสุด","ใช้แสงธรรมชาติ"],2]]],
+["จัดการขยะอัจฉริยะ","♻️","ลดใช้ ใช้ซ้ำ และรีไซเคิล",[
+["ขวดพลาสติกสะอาดควรทำอย่างไร?",["ทิ้งลงน้ำ","คัดแยกรีไซเคิล","เผากลางแจ้ง"],1],
+["หลัก 3R คืออะไร?",["ลดใช้ ใช้ซ้ำ นำกลับมาใช้ใหม่","ซื้อ ใช้ ทิ้ง","แยก เผา ฝัง"],0],
+["เศษผักผลไม้เหมาะกับอะไร?",["ทำปุ๋ยหมัก","ทิ้งทะเล","เผารวมพลาสติก"],0],
+["ถุงผ้าช่วยเรื่องใด?",["เพิ่มขยะ","ลดพลาสติกใช้ครั้งเดียว","เพิ่มควัน"],1],
+["ก่อนทิ้งขยะควรทำอะไร?",["ทิ้งรวมกัน","คัดแยกประเภท","โยนข้างทาง"],1]]],
+["ผู้พิทักษ์สายน้ำ","💧","ใช้น้ำอย่างรู้คุณค่า",[
+["แปรงฟันควรใช้น้ำอย่างไร?",["เปิดตลอด","ปิดก๊อกระหว่างแปรง","เปิดแรงสุด"],1],
+["พบก๊อกน้ำรั่วควรทำอย่างไร?",["ปล่อยไว้","แจ้งครูหรือผู้ดูแล","เปิดเพิ่ม"],1],
+["สิ่งใดไม่ควรทิ้งลงแม่น้ำ?",["น้ำฝน","ขยะและสารเคมี","—"],1],
+["เก็บน้ำฝนรดต้นไม้ช่วยอะไร?",["ใช้น้ำคุ้มค่า","ทำให้น้ำเสีย","เพิ่มขยะ"],0],
+["เหตุใดต้องรักษาแหล่งน้ำ?",["น้ำไม่มีวันหมด","ทุกชีวิตต้องใช้น้ำ","เพื่อทิ้งขยะ"],1]]],
+["ป่ามีชีวิต","🌱","ต้นไม้และความหลากหลายทางชีวภาพ",[
+["ต้นไม้ช่วยสิ่งแวดล้อมอย่างไร?",["ดูดซับคาร์บอนไดออกไซด์","สร้างควัน","ทำให้อากาศเสีย"],0],
+["เที่ยวป่าควรทำอย่างไร?",["จับสัตว์กลับบ้าน","ทิ้งขยะ","ไม่รบกวนสัตว์และไม่ทิ้งขยะ"],2],
+["ความหลากหลายทางชีวภาพคืออะไร?",["สิ่งมีชีวิตหลากหลายชนิด","ต้นไม้ชนิดเดียว","สัตว์เลี้ยงเท่านั้น"],0],
+["ปลูกต้นไม้ควรคำนึงถึงอะไร?",["เลือกชนิดเหมาะกับพื้นที่","ขวางทางเดิน","ไม่ต้องดูแล"],0],
+["พบสัตว์ป่าบาดเจ็บควรทำอย่างไร?",["จับเล่น","แจ้งเจ้าหน้าที่หรือผู้ใหญ่","เลี้ยงเองทันที"],1]]],
+["เมืองแห่งอนาคต","🏡","ชุมชนสะอาด ปลอดภัย และน่าอยู่",[
+["เมืองเป็นมิตรต่อสิ่งแวดล้อมควรมีอะไร?",["พื้นที่สีเขียวและขนส่งสาธารณะ","ขยะเต็มถนน","ควันรถมาก"],0],
+["ทางเท้าปลอดภัยมีประโยชน์อย่างไร?",["เดินทางปลอดภัย","เพิ่มอุบัติเหตุ","กีดขวางคนเดิน"],0],
+["ขนส่งสาธารณะช่วยลดอะไร?",["รถส่วนบุคคลบนถนน","ต้นไม้","สวนสาธารณะ"],0],
+["ชุมชนมีขยะมาก นักเรียนช่วยอย่างไร?",["คัดแยกและลดขยะ","ทิ้งเพิ่ม","เผาทุกชนิด"],0],
+["เมืองน่าอยู่ควรคำนึงถึงใคร?",["คนขับรถเท่านั้น","ทุกคนในชุมชน","นักท่องเที่ยวเท่านั้น"],1]]]
+];
+let character="boy",bi=0,qi=0,right=0,score=0,answered=false;
+let done=JSON.parse(localStorage.getItem("kingDone")||"{}"),total=Number(localStorage.getItem("kingStars")||0);
+function save(){localStorage.setItem("kingDone",JSON.stringify(done));localStorage.setItem("kingStars",total);stats()}
+function screen(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on");window.scrollTo(0,0)}
+function home(){screen("home")}
+function choose(c){character=c;boy.classList.toggle("sel",c==="boy");girl.classList.toggle("sel",c==="girl");chosen.textContent="ตัวละคร: "+(c==="boy"?"เด็กชาย 👦🏻":"เด็กหญิง 👧🏻")}
+function locked(n){if(n==="HEALTH LAND"&&Object.keys(done).filter(k=>done[k]).length===6&&total>=20){alert("ปลดล็อก HEALTH LAND แล้ว! เนื้อหาด่านนี้จะเพิ่มในเวอร์ชันถัดไป");return}alert("อาณาจักรนี้ยังล็อกอยู่ ทำภารกิจ ECO CITY และสะสมดาวอย่างน้อย 20 ดวงก่อนนะ!")}
+function stats(){let n=Object.keys(done).filter(k=>done[k]).length;topStars.textContent="⭐ "+total;topBases.textContent="🏅 "+n+"/6";count.textContent=n+"/6 ฐาน";progress.style.width=n/6*100+"%";stars.textContent=total;award.hidden=!(n===6&&total>=20);health.classList.toggle("locked",!(n===6&&total>=20))}
+function enterEco(){screen("ecoScreen");bases.innerHTML="";B.forEach((b,i)=>{let x=document.createElement("button");x.className="base"+(done[i]?" done":"");x.innerHTML=`<span>${b[1]}</span>ฐาน ${i+1}: ${b[0]}<br><small>${b[2]}<br>${done[i]?"✓ ผ่านแล้ว":"แตะเพื่อเริ่ม"}</small>`;x.onclick=()=>start(i);bases.appendChild(x)});stats()}
+function start(i){bi=i;qi=0;right=0;score=0;screen("quizScreen");draw()}
+function draw(){answered=false;let b=B[bi],q=b[3][qi];baseName.textContent="ฐานที่ "+(bi+1);baseTitle.textContent=b[1]+" "+b[0];qnum.textContent="ข้อ "+(qi+1)+"/5";qstars.textContent="⭐ "+score;qbar.style.width=qi/5*100+"%";question.textContent=q[0];feedback.textContent="";next.hidden=true;answers.innerHTML="";q[1].forEach((a,j)=>{let x=document.createElement("button");x.className="answer";x.textContent=["ก. ","ข. ","ค. "][j]+a;x.onclick=()=>answer(j,x);answers.appendChild(x)})}
+function answer(j,btn){if(answered)return;answered=true;let correct=B[bi][3][qi][2];[...answers.children].forEach((x,k)=>{x.disabled=true;if(k===correct)x.classList.add("good")});if(j===correct){right++;score++;feedback.textContent="ถูกต้อง เก่งมาก! ⭐";feedback.style.color="#27834d"}else{btn.classList.add("bad");feedback.textContent="ยังไม่ถูกนะ ลองสังเกตคำตอบสีเขียว";feedback.style.color="#b64b3c"}qstars.textContent="⭐ "+score;next.hidden=false;next.textContent=qi===4?"ดูผลภารกิจ":"ข้อต่อไป →"}
+function next(){if(qi<4){qi++;draw();return}let passed=right>=3,was=!!done[bi];if(passed&&!was){done[bi]=true;total+=score}save();resultIcon.textContent=passed?"🏆":"💪";resultTitle.textContent=passed?"ผ่านภารกิจแล้ว!":"ยังไม่ผ่าน ลองอีกครั้งนะ";resultText.textContent="ตอบถูก "+right+" จาก 5 ข้อ";resultStars.textContent="⭐ "+(passed?score:0)+" ดาว"+(was?" · ฐานนี้เคยผ่านแล้ว":"");advice.textContent=passed?(Object.keys(done).filter(k=>done[k]).length===6&&total>=20?"ยอดเยี่ยม! ได้รับตรานักพิทักษ์โลกและปลดล็อก HEALTH LAND":"ไปต่อยังฐานอื่นได้เลย"):"ต้องตอบถูกอย่างน้อย 3 ข้อ ทบทวนแล้วลองใหม่ได้";screen("resultScreen")}
+stats();
+</script></body></html>
